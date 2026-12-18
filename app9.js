@@ -188,6 +188,7 @@ let yokai = [
   { id:1, no:93, name:"ジバニャン", tribe:"プリチー", rank:"D", food:"魚介", skill:"まえのめり", image:"/public/images/yokai/093.png" },
   { id:2, no:99, name:"コマさん", tribe:"プリチー", rank:"D", food:"牛乳", skill:"「あ」", image:"/public/images/yokai/099.png" },
   { id:3, no:101, name:"コマじろう", tribe:"プリチー", rank:"D", food:"牛乳", skill:"「うん」", image:"/public/images/yokai/101.png" },
+  { id:4, no:214, name:"ブシニャン", tribe:"イサマシ", rank:"S", food:"魚介", skill:"超クリティカル", image:"/public/images/yokai/214.png" },
 ];
 
 // 一覧
