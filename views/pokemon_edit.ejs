@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %> の編集</title>
+  <style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 6px 12px; }
+    th { background-color: #eee; }
+  </style>
+</head>
+<body>
+  <h2><%= data.name %> の編集</h2>
+  <form action="/pokemon/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>内容</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td><label for="no">図鑑番号</label></td><td><input type="number" name="no" id="no" value="<%= data.no %>" required></td></tr>
+      <tr><td><label for="name">名前</label></td><td><input type="text" name="name" id="name" value="<%= data.name %>" required></td></tr>
+      <tr><td><label for="type">タイプ</label></td><td><input type="text" name="type" id="type" value="<%= data.type %>" required></td></tr>
+    </table>
+    <p><input type="submit" value="更新"></p>
+  </form>
+  <a href="/pokemon/<%= id %>">詳細に戻る</a>
+</body>
+</html>

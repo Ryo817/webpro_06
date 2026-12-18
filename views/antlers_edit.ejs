@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %> の編集</title>
+  <style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 6px 12px; }
+    th { background-color: #eee; }
+  </style>
+</head>
+<body>
+  <h2><%= data.name %> の編集</h2>
+  <form action="/antlers/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>内容</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td><label for="number">背番号</label></td><td><input type="number" name="number" id="number" value="<%= data.number %>" required></td></tr>
+      <tr><td><label for="name">選手名</label></td><td><input type="text" name="name" id="name" value="<%= data.name %>" required></td></tr>
+      <tr><td><label for="position">ポジション</label></td><td><input type="text" name="position" id="position" value="<%= data.position %>" required></td></tr>
+    </table>
+    <p><input type="submit" value="更新"></p>
+  </form>
+  <a href="/antlers/<%= id %>">詳細に戻る</a>
+</body>
+</html>

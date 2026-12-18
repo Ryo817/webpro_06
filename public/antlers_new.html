@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>選手の追加</title>
+  <style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 6px 12px; }
+    th { background-color: #eee; }
+  </style>
+</head>
+<body>
+  <h2>選手の追加</h2>
+  <form action="/antlers" method="POST">
+    <table>
+      <tr><td><label for="number">背番号</label></td><td><input type="number" name="number" id="number" required></td></tr>
+      <tr><td><label for="name">選手名</label></td><td><input type="text" name="name" id="name" required></td></tr>
+      <tr><td><label for="position">ポジション</label></td><td><input type="text" name="position" id="position" required></td></tr>
+    </table>
+    <p><input type="submit" value="追加"></p>
+  </form>
+  <a href="/antlers">一覧に戻る</a>
+</body>
+</html>
