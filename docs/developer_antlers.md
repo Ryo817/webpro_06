@@ -31,6 +31,9 @@ ID | `id` | 数値 | 1 | 自動で付ける（今あるIDの最大値+1）
 背番号 | `number` | 数値 | 40 | 入力欄 `number`（type=number）
 選手名 | `name` | 文字列 | 鈴木優磨 | 入力欄 `name`
 ポジション | `position` | 文字列 | FW | 入力欄 `position`（GK/DF/MF/FW）
+身長 | `height` | 数値 | 185 | 入力欄 `height`（単位cm，空欄可．空欄のときは空文字列）
+体重 | `weight` | 数値 | 78 | 入力欄 `weight`（単位kg，空欄可．空欄のときは空文字列）
+経歴 | `career` | 文字列 | 2016年 鹿島アントラーズ加入 | 入力欄 `career`（textarea，複数行可，空欄可）
 
 - 起動時には29人（2025年シーズンの登録選手）のデータが入っている
 - `id`は削除しても重複しないように，`nextId()`関数で「今あるIDの最大値+1」を求めて付ける
@@ -84,7 +87,7 @@ stateDiagram-v2
 `/public/antlers_new.html`へリダイレクトする．フォームの送信先は`POST /antlers`である．
 
 ### GET `/antlers/:number`（詳細表示）
-`antlers[number]`を取り出し，`antlers_detail.ejs`に`data`（データ）と`id`（添字）として渡す．ID以外の項目を表で表示し，「編集」「削除」「一覧に戻る」のリンクを置く．
+`antlers[number]`を取り出し，`antlers_detail.ejs`に`data`（データ）と`id`（添字）として渡す．ID・経歴以外の項目を表で表示し（身長・体重が空のときは「未登録」と表示），表の下に経歴を表示する（空のときは「未登録」と表示）．「編集」「削除」「一覧に戻る」のリンクを置く．
 
 ### GET `/antlers/delete/:number`（削除）
 `antlers.splice(number, 1)`で配列から1件削除し，一覧へリダイレクトする．
@@ -97,9 +100,12 @@ stateDiagram-v2
 `number` | 背番号 | Number型に変換して保存
 `name` | 選手名 | 文字列のまま保存
 `position` | ポジション | 文字列のまま保存
+`height` | 身長 | `toNumber()`で，空欄なら空文字列，入力があれば数値にして保存
+`weight` | 体重 | `toNumber()`で，空欄なら空文字列，入力があれば数値にして保存
+`career` | 経歴 | 文字列のまま保存（改行を含んでよい，空欄可）
 
 ### GET `/antlers/edit/:number`（編集フォーム）
 `antlers[number]`を`antlers_edit.ejs`に渡し，入力欄に今の値を入れた状態でフォームを表示する．送信先は`POST /antlers/update/添字`である．
 
 ### POST `/antlers/update/:number`（更新の処理）
-`antlers[number]`の各項目（`id`以外）を，フォームから送られた値で上書きする．`number`は`Number()`で数値に変換する．その後，一覧へリダイレクトする．
+`antlers[number]`の各項目（`id`以外）を，フォームから送られた値で上書きする．`number`は`Number()`で，`height`と`weight`は`toNumber()`で数値に変換する．その後，一覧へリダイレクトする．

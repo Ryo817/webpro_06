@@ -15,37 +15,45 @@ function nextId( list ) {
   return max + 1;
 }
 
+// 空欄なら空文字列，入力があれば数値にする（身長・体重を空欄でも登録できるようにするため）
+function toNumber( value ) {
+  if( value === undefined || value === "" ) return "";
+  return Number( value );
+}
+
 // ===== 鹿島アントラーズ 選手名鑑（/antlers） =====
 let antlers = [
-  { id:1, number:1, name:"早川友基", position:"GK" },
-  { id:2, number:21, name:"山田大樹", position:"GK" },
-  { id:3, number:29, name:"梶川裕嗣", position:"GK" },
-  { id:4, number:31, name:"藤井陽登", position:"GK" },
-  { id:5, number:2, name:"安西幸輝", position:"DF" },
-  { id:6, number:3, name:"キム・テヒョン", position:"DF" },
-  { id:7, number:4, name:"千田海人", position:"DF" },
-  { id:8, number:5, name:"関川郁万", position:"DF" },
-  { id:9, number:7, name:"小川諒也", position:"DF" },
-  { id:10, number:23, name:"津久井佳祐", position:"DF" },
-  { id:11, number:25, name:"小池龍太", position:"DF" },
-  { id:12, number:28, name:"大川佑梧", position:"DF" },
-  { id:13, number:35, name:"元砂晏翔仁ウデンバ", position:"DF" },
-  { id:14, number:37, name:"広瀬陸斗", position:"DF" },
-  { id:15, number:55, name:"植田直通", position:"DF" },
-  { id:16, number:6, name:"三竿健斗", position:"MF" },
-  { id:17, number:8, name:"マテウス・ブエノ", position:"MF" },
-  { id:18, number:10, name:"柴崎岳", position:"MF" },
-  { id:19, number:14, name:"樋口雄太", position:"MF" },
-  { id:20, number:24, name:"林晴己", position:"MF" },
-  { id:21, number:27, name:"松村優太", position:"MF" },
-  { id:22, number:9, name:"レオ・セアラ", position:"FW" },
-  { id:23, number:11, name:"田川亨介", position:"FW" },
-  { id:24, number:17, name:"エウベル", position:"FW" },
-  { id:25, number:18, name:"ヤン・マテウス", position:"FW" },
-  { id:26, number:30, name:"吉田湊海", position:"FW" },
-  { id:27, number:34, name:"徳田誉", position:"FW" },
-  { id:28, number:40, name:"鈴木優磨", position:"FW" },
-  { id:29, number:77, name:"チャヴリッチ", position:"FW" },
+  { id:1, number:1, name:"早川友基", position:"GK", height:187, weight:81, career:"横浜F・マリノス プライマリー → ジュニアユース\n桐蔭学園高校\n2017年 明治大学に進学\n2021年 明治大学から加入" },
+  { id:2, number:21, name:"山田大樹", position:"GK", height:192, weight:90, career:"鹿島アントラーズジュニア → ジュニアユース → ユース\n2018年 ユース所属のまま2種登録\n2020年 鹿島アントラーズユースからトップチーム昇格\n2023年 ファジアーノ岡山へ育成型期限付き移籍\n2023年12月 鹿島に復帰" },
+  { id:3, number:29, name:"梶川裕嗣", position:"GK", height:185, weight:78, career:"名古屋グランパスU12 → U15\n東海学園高校 → 東海学園大学\n湘南ベルマーレ、徳島ヴォルティス、横浜F・マリノスでプレー\n2022年 ジュビロ磐田に完全移籍\n2023年12月 ジュビロ磐田からの完全移籍加入が発表" },
+  { id:4, number:31, name:"藤井陽登", position:"GK", height:183, weight:79, career:"十和田イーストFC → 十和田中学校\n矢板中央高校\n明治大学\n2026年 明治大学から加入" },
+  { id:5, number:2, name:"安西幸輝", position:"DF", height:172, weight:64, career:"2014年〜2017年 東京ヴェルディ\n2018年 東京ヴェルディから完全移籍で加入\n2019年9月 ポルティモネンセ（ポルトガル）へ移籍\n2021年7月 鹿島に完全移籍で復帰" },
+  { id:6, number:3, name:"キム・テヒョン", position:"DF", height:187, weight:82, career:"蔚山現代、大田ハナシチズン、ソウルイーランドFC（以上韓国）でプレー\n2022年 ベガルタ仙台へ期限付き移籍\n2024年 サガン鳥栖に完全移籍\n2025年1月 サガン鳥栖から完全移籍で加入" },
+  { id:7, number:4, name:"千田海人", position:"DF", height:186, weight:82, career:"ベガルタ仙台ユース\n神奈川大学\n2017年 ブラウブリッツ秋田に加入\n2023年 東京ヴェルディに移籍\n2025年6月 東京ヴェルディから完全移籍で加入" },
+  { id:8, number:5, name:"関川郁万", position:"DF", height:182, weight:72, career:"2013年 FC多摩ジュニアユース\n2016年 流通経済大学付属柏高校\n2019年 流通経済大学付属柏高校から加入" },
+  { id:9, number:7, name:"小川諒也", position:"DF", height:183, weight:78, career:"コレーガSC → Forza'02\n流通経済大学付属柏高校\n2015年 FC東京に加入\n2022年 ヴィトーリア（ポルトガル）へ期限付き移籍\n2023年 シント=トロイデン（ベルギー）へ期限付き移籍（2024年に完全移籍）\n2025年6月 シント=トロイデン（ベルギー）から完全移籍で加入" },
+  { id:10, number:19, name:"大森渚生", position:"DF", height:177, weight:75, career:"AZ86東京青梅\n東京ヴェルディジュニアユース → ユース\n2018年 日本大学に進学\n2022年 日本大学から栃木SCに加入\n2025年 水戸ホーリーホックに移籍\n2026年9月 水戸ホーリーホックから完全移籍で加入" },
+  { id:11, number:23, name:"津久井佳祐", position:"DF", height:180, weight:70, career:"FC宮代東 → FC LAVIDA\n2023年 昌平高校から加入" },
+  { id:12, number:25, name:"小池龍太", position:"DF", height:170, weight:65, career:"JFAアカデミー福島\nレノファ山口FC\n2017年 柏レイソルに移籍\n2019年 ロケレン（ベルギー）に移籍\n2020年 横浜F・マリノスに加入\n2025年 横浜F・マリノスから完全移籍で加入" },
+  { id:13, number:28, name:"大川佑梧", position:"DF", height:185, weight:73, career:"鹿島アントラーズジュニア → ジュニアユース → ユース\n2026年 鹿島アントラーズユースからトップチーム昇格" },
+  { id:14, number:32, name:"松本遥翔", position:"DF", height:176, weight:73, career:"江南南サッカー少年団\nJFAアカデミー福島U-15 WEST\n2022年 鹿島アントラーズユースに加入\n2024年 鹿島アントラーズユースからトップチーム昇格\n2026年6月 カターレ富山へ育成型期限付き移籍\n2026年10月 鹿島に復帰" },
+  { id:15, number:35, name:"元砂晏翔仁ウデンバ", position:"DF", height:192, weight:82, career:"エストレラ津田SC → FCフレスカ神戸ジュニアユース\n鹿島アントラーズユース\n2025年5月 ユース所属のまま2種登録\n2025年12月 プロ契約を締結" },
+  { id:16, number:37, name:"広瀬陸斗", position:"DF", height:176, weight:68, career:"2014年 水戸ホーリーホック\n2015年〜2018年 徳島ヴォルティス\n2019年 横浜F・マリノス\n2020年 横浜F・マリノスから完全移籍で加入\n2024年1月 ヴィッセル神戸へ完全移籍\n2026年7月 ヴィッセル神戸から完全移籍で復帰" },
+  { id:17, number:55, name:"植田直通", position:"DF", height:186, weight:79, career:"2010年 大津高校に進学\n2013年 大津高校から加入\n2018年7月 サークル・ブルッヘ（ベルギー）へ移籍\n2023年 鹿島に完全移籍で復帰" },
+  { id:18, number:6, name:"三竿健斗", position:"MF", height:181, weight:73, career:"東京ヴェルディユース\n2015年 東京ヴェルディでプロデビュー\n2016年 東京ヴェルディから完全移籍で加入\n2022年12月 サンタ・クララ（ポルトガル）へ移籍\n2023年7月 OHルーヴェン（ベルギー）に移籍\n2024年7月 鹿島に完全移籍で復帰" },
+  { id:19, number:8, name:"マテウス・ブエノ", position:"MF", height:178, weight:79, career:"コリチーバ（ブラジル）\n2021年 ジル・ヴィセンテ（ポルトガル）に移籍\n2023年 グアラニ（ブラジル）に移籍\n2025年 清水エスパルスに加入\n2026年6月 清水エスパルスから完全移籍で加入" },
+  { id:20, number:10, name:"柴崎岳", position:"MF", height:175, weight:64, career:"野辺地SSS\n青森山田中学校 → 青森山田高校\n2011年 青森山田高校から加入\n2017年1月 テネリフェ（スペイン）へ移籍\n2023年9月 鹿島に復帰" },
+  { id:21, number:14, name:"樋口雄太", position:"MF", height:168, weight:66, career:"サガン鳥栖U-12 → U-15 → U-18\n2015年 鹿屋体育大学に進学\n2019年 サガン鳥栖に加入\n2021年12月 サガン鳥栖からの完全移籍加入が発表" },
+  { id:22, number:24, name:"林晴己", position:"MF", height:177, weight:73, career:"FCリベルダーデ山口\n高川学園中学校 → 高川学園高校\n明治大学\n2025年 特別指定選手として登録（明治大学在学中）\n2026年 明治大学から加入" },
+  { id:23, number:27, name:"松村優太", position:"MF", height:173, weight:63, career:"大阪東淀川FC\n2017年 静岡学園高校に進学\n2020年 静岡学園高校から加入\n2024年7月 東京ヴェルディへ期限付き移籍\n2024年12月 鹿島に復帰" },
+  { id:24, number:9, name:"レオ・セアラ", position:"FW", height:178, weight:78, career:"ECヴィトーリア（ブラジル）\n2016年 FC琉球へ期限付き移籍\nブラジルの複数クラブでプレー\n2021年 横浜F・マリノスに加入\n2023年 セレッソ大阪に移籍\n2025年1月 セレッソ大阪から完全移籍で加入" },
+  { id:25, number:11, name:"田川亨介", position:"FW", height:181, weight:70, career:"雲仙アルディート\nサガン鳥栖U-18\n2017年 サガン鳥栖でトップ昇格\n2019年 FC東京に移籍\n2022年 サンタ・クララ（ポルトガル）へ期限付き移籍\n2023年 ハーツ（スコットランド）に完全移籍\n2024年8月 ハーツ（スコットランド）から完全移籍で加入" },
+  { id:26, number:17, name:"エウベル", position:"FW", height:170, weight:70, career:"クルゼイロ、コリチーバ、スポルチ・レシフェ、バイーア（以上ブラジル）でプレー\n2021年 横浜F・マリノスに加入\n2025年8月 横浜F・マリノスから完全移籍で加入" },
+  { id:27, number:18, name:"ヤン・マテウス", position:"FW", height:170, weight:71, career:"ECヴィトーリア、パルメイラス（ブラジル）、エストリル、モレイレンセ（ポルトガル）などでプレー\n2022年 横浜F・マリノスに加入\n2025年 カタールSC（カタール）に移籍\n2026年7月 カタールSC（カタール）から完全移籍で加入" },
+  { id:28, number:30, name:"吉田湊海", position:"FW", height:172, weight:72, career:"JFC FUTURO\nFC多摩ジュニアユース\n鹿島アントラーズユース\n2025年4月 ユース所属のままJ1デビュー（クラブ最年少記録）\n2025年12月 プロ契約を締結" },
+  { id:29, number:34, name:"徳田誉", position:"FW", height:186, weight:83, career:"鹿島アントラーズつくばジュニア → つくばジュニアユース → ユース\n2024年 ユース所属のまま2種登録\n2025年 トップチーム昇格" },
+  { id:30, number:40, name:"鈴木優磨", position:"FW", height:182, weight:75, career:"鹿島アントラーズジュニアユース\n2012年 鹿島アントラーズユースに昇格\n2014年 ユース所属のまま2種登録\n2015年 鹿島アントラーズユースからトップチーム昇格\n2019年7月 シント=トロイデン（ベルギー）へ移籍\n2022年1月 鹿島に完全移籍で復帰" },
+  { id:31, number:77, name:"チャヴリッチ", position:"FW", height:186, weight:82, career:"2016年 スロヴァン・ブラチスラヴァ（スロバキア）に加入\n2024年1月 スロヴァン・ブラチスラヴァ（スロバキア）から期限付き移籍で加入\n2025年1月 完全移籍に切り替え" },
 ];
 
 // 一覧
@@ -78,6 +86,9 @@ app.post("/antlers", (req, res) => {
     number: Number( req.body.number ),
     name: req.body.name,
     position: req.body.position,
+    height: toNumber( req.body.height ),
+    weight: toNumber( req.body.weight ),
+    career: req.body.career,
   };
   antlers.push( newdata );
   res.redirect('/antlers');
@@ -96,6 +107,9 @@ app.post("/antlers/update/:number", (req, res) => {
   antlers[ number ].number = Number( req.body.number );
   antlers[ number ].name = req.body.name;
   antlers[ number ].position = req.body.position;
+  antlers[ number ].height = toNumber( req.body.height );
+  antlers[ number ].weight = toNumber( req.body.weight );
+  antlers[ number ].career = req.body.career;
   res.redirect('/antlers');
 });
 

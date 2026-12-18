@@ -20,7 +20,15 @@
     <tr><td>背番号</td><td><%= data.number %></td></tr>
     <tr><td>選手名</td><td><%= data.name %></td></tr>
     <tr><td>ポジション</td><td><%= data.position %></td></tr>
+    <tr><td>身長（cm）</td><td><% if( data.height !== "" ) { %><%= data.height %><% } else { %><span class="noimage">未登録</span><% } %></td></tr>
+    <tr><td>体重（kg）</td><td><% if( data.weight !== "" ) { %><%= data.weight %><% } else { %><span class="noimage">未登録</span><% } %></td></tr>
   </table>
+  <h3>経歴</h3>
+  <% if( data.career ) { %>
+  <p class="career"><%= data.career %></p>
+  <% } else { %>
+  <p class="noimage">未登録</p>
+  <% } %>
   <p class="actions">
     <a class="button" href="/antlers/edit/<%= id %>">編集</a>
     <a class="button danger" href="/antlers/delete/<%= id %>">削除</a>

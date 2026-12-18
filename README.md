@@ -32,6 +32,7 @@ GitHub：https://github.com/Ryo817/webpro_06
 CSSの`:nth-child(even)` | 表の偶数行だけにスタイルを当てる指定 | 行ごとに背景色を変えて，表を読みやすくするため
 CSSの`box-shadow`，`border-radius` | 要素に影と角の丸みを付ける指定 | 本文を白いカードのように見せ，背景と区別しやすくするため
 CSSの`image-rendering: pixelated`と`object-fit: contain` | 画像を拡大してもぼやけさせない指定と，縦横比を保ったまま枠に収める指定 | ポケモンのドット絵をくっきり表示し，大きさの違う画像もそろえて表示するため
+CSSの`white-space: pre-line` | 文字列の中の改行をそのまま表示する指定 | 経歴を年ごとに改行して入力したとき，その改行どおりに表示するため
 HTMLの`input type="number"`と`required` | 数値以外の入力と空欄での送信をブラウザが防ぐ機能 | 図鑑番号などに文字が入ったり，空のデータが登録されたりするのを防ぐため
 
 ## 起動方法
