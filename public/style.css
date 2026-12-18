@@ -95,3 +95,33 @@ input[type="text"], input[type="number"] {
 .button.danger:hover {
   background-color: #96281b;
 }
+
+/* 画像 */
+.thumb {
+  width: 64px;
+  text-align: center;
+}
+.thumb img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+.photo {
+  margin-bottom: 16px;
+}
+.photo img {
+  width: 192px;
+  height: 192px;
+  object-fit: contain;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fafbfc;
+}
+/* ドット絵がぼやけないようにする */
+.thumb img, .photo img {
+  image-rendering: pixelated;
+}
+.noimage {
+  color: #999;
+  font-size: 0.8em;
+}

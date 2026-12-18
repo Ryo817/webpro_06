@@ -16,11 +16,12 @@
   <main>
   <h2>ポケモン図鑑 一覧</h2>
   <table>
-    <tr><th>ID</th><th>図鑑番号</th><th>名前</th><th>タイプ</th></tr>
+    <tr><th>ID</th><th>画像</th><th>図鑑番号</th><th>名前</th><th>タイプ</th></tr>
     <% let number = 0 %>
     <% for( let row of data ) { %>
     <tr>
       <td><%= row.id %></td>
+      <td class="thumb"><% if( row.image ) { %><img src="<%= row.image %>" alt="<%= row.name %>"><% } else { %><span class="noimage">画像なし</span><% } %></td>
       <td><%= row.no %></td>
       <td><a href="/pokemon/<%= number %>"><%= row.name %></a></td>
       <td><%= row.type %></td>

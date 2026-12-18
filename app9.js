@@ -101,11 +101,11 @@ app.post("/antlers/update/:number", (req, res) => {
 
 // ===== ポケモン図鑑（/pokemon） =====
 let pokemon = [
-  { id:1, no:1, name:"フシギダネ", type:"くさ・どく" },
-  { id:2, no:4, name:"ヒトカゲ", type:"ほのお" },
-  { id:3, no:7, name:"ゼニガメ", type:"みず" },
-  { id:4, no:25, name:"ピカチュウ", type:"でんき" },
-  { id:5, no:258, name:"ミズゴロウ", type:"みず" },
+  { id:1, no:1, name:"フシギダネ", type:"くさ・どく", image:"/public/images/pokemon/1.png" },
+  { id:2, no:4, name:"ヒトカゲ", type:"ほのお", image:"/public/images/pokemon/4.png" },
+  { id:3, no:7, name:"ゼニガメ", type:"みず", image:"/public/images/pokemon/7.png" },
+  { id:4, no:25, name:"ピカチュウ", type:"でんき", image:"/public/images/pokemon/25.png" },
+  { id:5, no:258, name:"ミズゴロウ", type:"みず", image:"/public/images/pokemon/258.png" },
 ];
 
 // 一覧
@@ -138,6 +138,7 @@ app.post("/pokemon", (req, res) => {
     no: Number( req.body.no ),
     name: req.body.name,
     type: req.body.type,
+    image: req.body.image,
   };
   pokemon.push( newdata );
   res.redirect('/pokemon');
@@ -156,14 +157,15 @@ app.post("/pokemon/update/:number", (req, res) => {
   pokemon[ number ].no = Number( req.body.no );
   pokemon[ number ].name = req.body.name;
   pokemon[ number ].type = req.body.type;
+  pokemon[ number ].image = req.body.image;
   res.redirect('/pokemon');
 });
 
 // ===== 妖怪ウォッチ 妖怪大辞典（/yokai） =====
 let yokai = [
-  { id:1, no:1, name:"ジバニャン", tribe:"プリチー", rank:"D" },
-  { id:2, no:2, name:"コマさん", tribe:"プリチー", rank:"E" },
-  { id:3, no:3, name:"ウィスパー", tribe:"ウスラカゲ", rank:"D" },
+  { id:1, no:1, name:"ジバニャン", tribe:"プリチー", rank:"D", image:"" },
+  { id:2, no:2, name:"コマさん", tribe:"プリチー", rank:"E", image:"" },
+  { id:3, no:3, name:"ウィスパー", tribe:"ウスラカゲ", rank:"D", image:"" },
 ];
 
 // 一覧
@@ -197,6 +199,7 @@ app.post("/yokai", (req, res) => {
     name: req.body.name,
     tribe: req.body.tribe,
     rank: req.body.rank,
+    image: req.body.image,
   };
   yokai.push( newdata );
   res.redirect('/yokai');
@@ -216,6 +219,7 @@ app.post("/yokai/update/:number", (req, res) => {
   yokai[ number ].name = req.body.name;
   yokai[ number ].tribe = req.body.tribe;
   yokai[ number ].rank = req.body.rank;
+  yokai[ number ].image = req.body.image;
   res.redirect('/yokai');
 });
 

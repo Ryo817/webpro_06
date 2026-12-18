@@ -15,9 +15,9 @@
   </header>
   <main>
   <h2><%= data.name %> の詳細</h2>
+  <div class="photo"><% if( data.image ) { %><img src="<%= data.image %>" alt="<%= data.name %>"><% } else { %><span class="noimage">画像なし</span><% } %></div>
   <table>
     <tr><th>項目</th><th>内容</th></tr>
-    <tr><td>ID</td><td><%= data.id %></td></tr>
     <tr><td>図鑑番号</td><td><%= data.no %></td></tr>
     <tr><td>名前</td><td><%= data.name %></td></tr>
     <tr><td>タイプ</td><td><%= data.type %></td></tr>
