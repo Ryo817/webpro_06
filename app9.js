@@ -185,9 +185,9 @@ app.post("/pokemon/update/:number", (req, res) => {
 
 // ===== 妖怪ウォッチ 妖怪大辞典（/yokai） =====
 let yokai = [
-  { id:1, no:93, name:"ジバニャン", tribe:"プリチー", rank:"D", image:"/public/images/yokai/093.png" },
-  { id:2, no:99, name:"コマさん", tribe:"プリチー", rank:"D", image:"/public/images/yokai/099.png" },
-  { id:3, no:101, name:"コマじろう", tribe:"プリチー", rank:"D", image:"/public/images/yokai/101.png" },
+  { id:1, no:93, name:"ジバニャン", tribe:"プリチー", rank:"D", food:"魚介", skill:"まえのめり", image:"/public/images/yokai/093.png" },
+  { id:2, no:99, name:"コマさん", tribe:"プリチー", rank:"D", food:"牛乳", skill:"「あ」", image:"/public/images/yokai/099.png" },
+  { id:3, no:101, name:"コマじろう", tribe:"プリチー", rank:"D", food:"牛乳", skill:"「うん」", image:"/public/images/yokai/101.png" },
 ];
 
 // 一覧
@@ -221,6 +221,8 @@ app.post("/yokai", (req, res) => {
     name: req.body.name,
     tribe: req.body.tribe,
     rank: req.body.rank,
+    food: req.body.food,
+    skill: req.body.skill,
     image: req.body.image,
   };
   yokai.push( newdata );
@@ -241,6 +243,8 @@ app.post("/yokai/update/:number", (req, res) => {
   yokai[ number ].name = req.body.name;
   yokai[ number ].tribe = req.body.tribe;
   yokai[ number ].rank = req.body.rank;
+  yokai[ number ].food = req.body.food;
+  yokai[ number ].skill = req.body.skill;
   yokai[ number ].image = req.body.image;
   res.redirect('/yokai');
 });

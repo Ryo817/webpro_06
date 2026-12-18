@@ -22,6 +22,8 @@
     <tr><td>名前</td><td><%= data.name %></td></tr>
     <tr><td>種族</td><td><%= data.tribe %></td></tr>
     <tr><td>ランク</td><td><%= data.rank %></td></tr>
+    <tr><td>好物</td><td><% if( data.food ) { %><%= data.food %><% } else { %><span class="noimage">未登録</span><% } %></td></tr>
+    <tr><td>スキル</td><td><% if( data.skill ) { %><%= data.skill %><% } else { %><span class="noimage">未登録</span><% } %></td></tr>
   </table>
   <p class="actions">
     <a class="button" href="/yokai/edit/<%= id %>">編集</a>
