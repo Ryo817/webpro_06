@@ -32,6 +32,10 @@ ID | `id` | 数値 | 1 | 自動で付ける（今あるIDの最大値+1）
 図鑑番号 | `no` | 数値 | 25 | 入力欄 `no`（type=number）
 名前 | `name` | 文字列 | ピカチュウ | 入力欄 `name`
 タイプ | `type` | 文字列 | でんき | 入力欄 `type`
+高さ | `height` | 数値 | 0.4 | 入力欄 `height`（単位m，小数可）
+重さ | `weight` | 数値 | 6.0 | 入力欄 `weight`（単位kg，小数可）
+特性 | `ability` | 文字列 | せいでんき | 入力欄 `ability`
+夢特性 | `hidden` | 文字列 | ひらいしん | 入力欄 `hidden`（空欄可．空欄のときは「なし」と表示）
 画像 | `image` | 文字列 | /public/images/pokemon/25.png | 入力欄 `image`（空欄可）
 
 - 起動時には5匹（フシギダネ，ヒトカゲ，ゼニガメ，ピカチュウ，ミズゴロウ）のデータが入っている
@@ -100,10 +104,14 @@ stateDiagram-v2
 `no` | 図鑑番号 | Number型に変換して保存
 `name` | 名前 | 文字列のまま保存
 `type` | タイプ | 文字列のまま保存
+`height` | 高さ | Number型に変換して保存
+`weight` | 重さ | Number型に変換して保存
+`ability` | 特性 | 文字列のまま保存
+`hidden` | 夢特性 | 文字列のまま保存（空欄可）
 `image` | 画像 | 文字列のまま保存（空欄可）
 
 ### GET `/pokemon/edit/:number`（編集フォーム）
 `pokemon[number]`を`pokemon_edit.ejs`に渡し，入力欄に今の値を入れた状態でフォームを表示する．送信先は`POST /pokemon/update/添字`である．
 
 ### POST `/pokemon/update/:number`（更新の処理）
-`pokemon[number]`の各項目（`id`以外）を，フォームから送られた値で上書きする．`no`は`Number()`で数値に変換する．その後，一覧へリダイレクトする．
+`pokemon[number]`の各項目（`id`以外）を，フォームから送られた値で上書きする．`no`，`height`，`weight`は`Number()`で数値に変換する．その後，一覧へリダイレクトする．

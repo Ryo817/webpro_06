@@ -19,9 +19,13 @@
     <table>
       <tr><th>項目</th><th>内容</th></tr>
       <tr><td>ID</td><td><%= data.id %></td></tr>
-      <tr><td><label for="no">図鑑番号</label></td><td><input type="number" name="no" id="no" value="<%= data.no %>" required></td></tr>
+      <tr><td><label for="no">図鑑番号</label></td><td><input type="number" step="any" min="0" name="no" id="no" value="<%= data.no %>" required></td></tr>
       <tr><td><label for="name">名前</label></td><td><input type="text" name="name" id="name" value="<%= data.name %>" required></td></tr>
       <tr><td><label for="type">タイプ</label></td><td><input type="text" name="type" id="type" value="<%= data.type %>" required></td></tr>
+      <tr><td><label for="height">高さ（m）</label></td><td><input type="number" step="any" min="0" name="height" id="height" value="<%= data.height %>" required></td></tr>
+      <tr><td><label for="weight">重さ（kg）</label></td><td><input type="number" step="any" min="0" name="weight" id="weight" value="<%= data.weight %>" required></td></tr>
+      <tr><td><label for="ability">特性</label></td><td><input type="text" name="ability" id="ability" value="<%= data.ability %>" required></td></tr>
+      <tr><td><label for="hidden">夢特性</label></td><td><input type="text" name="hidden" id="hidden" value="<%= data.hidden %>" placeholder="ない場合は空欄"></td></tr>
       <tr><td><label for="image">画像</label></td><td><input type="text" name="image" id="image" value="<%= data.image %>" placeholder="/public/images/pokemon/ファイル名 または URL"></td></tr>
     </table>
     <p class="actions"><input type="submit" value="更新"></p>

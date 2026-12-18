@@ -101,11 +101,11 @@ app.post("/antlers/update/:number", (req, res) => {
 
 // ===== ポケモン図鑑（/pokemon） =====
 let pokemon = [
-  { id:1, no:1, name:"フシギダネ", type:"くさ・どく", image:"/public/images/pokemon/1.png" },
-  { id:2, no:4, name:"ヒトカゲ", type:"ほのお", image:"/public/images/pokemon/4.png" },
-  { id:3, no:7, name:"ゼニガメ", type:"みず", image:"/public/images/pokemon/7.png" },
-  { id:4, no:25, name:"ピカチュウ", type:"でんき", image:"/public/images/pokemon/25.png" },
-  { id:5, no:258, name:"ミズゴロウ", type:"みず", image:"/public/images/pokemon/258.png" },
+  { id:1, no:1, name:"フシギダネ", type:"くさ・どく", height:0.7, weight:6.9, ability:"しんりょく", hidden:"ようりょくそ", image:"/public/images/pokemon/1.png" },
+  { id:2, no:4, name:"ヒトカゲ", type:"ほのお", height:0.6, weight:8.5, ability:"もうか", hidden:"サンパワー", image:"/public/images/pokemon/4.png" },
+  { id:3, no:7, name:"ゼニガメ", type:"みず", height:0.5, weight:9.0, ability:"げきりゅう", hidden:"あめうけざら", image:"/public/images/pokemon/7.png" },
+  { id:4, no:25, name:"ピカチュウ", type:"でんき", height:0.4, weight:6.0, ability:"せいでんき", hidden:"ひらいしん", image:"/public/images/pokemon/25.png" },
+  { id:5, no:258, name:"ミズゴロウ", type:"みず", height:0.4, weight:7.6, ability:"げきりゅう", hidden:"しめりけ", image:"/public/images/pokemon/258.png" },
 ];
 
 // 一覧
@@ -138,6 +138,10 @@ app.post("/pokemon", (req, res) => {
     no: Number( req.body.no ),
     name: req.body.name,
     type: req.body.type,
+    height: Number( req.body.height ),
+    weight: Number( req.body.weight ),
+    ability: req.body.ability,
+    hidden: req.body.hidden,
     image: req.body.image,
   };
   pokemon.push( newdata );
@@ -157,6 +161,10 @@ app.post("/pokemon/update/:number", (req, res) => {
   pokemon[ number ].no = Number( req.body.no );
   pokemon[ number ].name = req.body.name;
   pokemon[ number ].type = req.body.type;
+  pokemon[ number ].height = Number( req.body.height );
+  pokemon[ number ].weight = Number( req.body.weight );
+  pokemon[ number ].ability = req.body.ability;
+  pokemon[ number ].hidden = req.body.hidden;
   pokemon[ number ].image = req.body.image;
   res.redirect('/pokemon');
 });

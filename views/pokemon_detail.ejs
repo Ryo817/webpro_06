@@ -21,6 +21,10 @@
     <tr><td>図鑑番号</td><td><%= data.no %></td></tr>
     <tr><td>名前</td><td><%= data.name %></td></tr>
     <tr><td>タイプ</td><td><%= data.type %></td></tr>
+    <tr><td>高さ（m）</td><td><%= data.height %></td></tr>
+    <tr><td>重さ（kg）</td><td><%= data.weight %></td></tr>
+    <tr><td>特性</td><td><%= data.ability %></td></tr>
+    <tr><td>夢特性</td><td><% if( data.hidden ) { %><%= data.hidden %><% } else { %>なし<% } %></td></tr>
   </table>
   <p class="actions">
     <a class="button" href="/pokemon/edit/<%= id %>">編集</a>
