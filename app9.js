@@ -185,9 +185,9 @@ app.post("/pokemon/update/:number", (req, res) => {
 
 // ===== 妖怪ウォッチ 妖怪大辞典（/yokai） =====
 let yokai = [
-  { id:1, no:1, name:"ジバニャン", tribe:"プリチー", rank:"D", image:"" },
-  { id:2, no:2, name:"コマさん", tribe:"プリチー", rank:"E", image:"" },
-  { id:3, no:3, name:"ウィスパー", tribe:"ウスラカゲ", rank:"D", image:"" },
+  { id:1, no:93, name:"ジバニャン", tribe:"プリチー", rank:"D", image:"/public/images/yokai/093.png" },
+  { id:2, no:99, name:"コマさん", tribe:"プリチー", rank:"D", image:"/public/images/yokai/099.png" },
+  { id:3, no:101, name:"コマじろう", tribe:"プリチー", rank:"D", image:"/public/images/yokai/101.png" },
 ];
 
 // 一覧

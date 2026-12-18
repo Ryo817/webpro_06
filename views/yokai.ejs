@@ -22,7 +22,7 @@
     <tr>
       <td><%= row.id %></td>
       <td class="thumb"><% if( row.image ) { %><img src="<%= row.image %>" alt="<%= row.name %>"><% } else { %><span class="noimage">画像なし</span><% } %></td>
-      <td><%= row.no %></td>
+      <td><%= String(row.no).padStart(3, "0") %></td>
       <td><a href="/yokai/<%= number %>"><%= row.name %></a></td>
       <td><%= row.tribe %></td>
     </tr>

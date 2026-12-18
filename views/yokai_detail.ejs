@@ -18,7 +18,7 @@
   <div class="photo"><% if( data.image ) { %><img src="<%= data.image %>" alt="<%= data.name %>"><% } else { %><span class="noimage">画像なし</span><% } %></div>
   <table>
     <tr><th>項目</th><th>内容</th></tr>
-    <tr><td>番号</td><td><%= data.no %></td></tr>
+    <tr><td>番号</td><td><%= String(data.no).padStart(3, "0") %></td></tr>
     <tr><td>名前</td><td><%= data.name %></td></tr>
     <tr><td>種族</td><td><%= data.tribe %></td></tr>
     <tr><td>ランク</td><td><%= data.rank %></td></tr>
