@@ -1,0 +1,97 @@
+/* 3システム共通のスタイル */
+body {
+  margin: 0;
+  font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color: #222;
+  background-color: #f5f6f8;
+}
+
+/* 上部のナビゲーション */
+header {
+  background-color: #1f3a5f;
+}
+nav {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 12px 16px;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-right: 20px;
+  font-weight: bold;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* 本文 */
+main {
+  max-width: 800px;
+  margin: 24px auto;
+  padding: 24px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+h2 {
+  margin-top: 0;
+  border-left: 6px solid #1f3a5f;
+  padding-left: 10px;
+}
+
+/* 表 */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px 12px;
+  text-align: left;
+}
+th {
+  background-color: #e8edf3;
+}
+tr:nth-child(even) td {
+  background-color: #fafbfc;
+}
+td a {
+  color: #1f5fa8;
+}
+
+/* 入力欄 */
+input[type="text"], input[type="number"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font-size: 1em;
+}
+
+/* ボタン */
+.actions {
+  margin-top: 16px;
+}
+.button, input[type="submit"] {
+  display: inline-block;
+  padding: 8px 16px;
+  margin-right: 8px;
+  border: none;
+  border-radius: 4px;
+  background-color: #1f5fa8;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1em;
+  cursor: pointer;
+}
+.button:hover, input[type="submit"]:hover {
+  background-color: #174a84;
+}
+.button.danger {
+  background-color: #c0392b;
+}
+.button.danger:hover {
+  background-color: #96281b;
+}

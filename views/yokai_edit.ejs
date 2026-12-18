@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8">
   <title><%= data.name %> の編集</title>
-  <style>
-    table { border-collapse: collapse; }
-    th, td { border: 1px solid #999; padding: 6px 12px; }
-    th { background-color: #eee; }
-  </style>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
+  <header>
+    <nav>
+      <a href="/antlers">鹿島アントラーズ</a>
+      <a href="/pokemon">ポケモン図鑑</a>
+      <a href="/yokai">妖怪大辞典</a>
+    </nav>
+  </header>
+  <main>
   <h2><%= data.name %> の編集</h2>
   <form action="/yokai/update/<%= id %>" method="POST">
     <table>
@@ -20,8 +24,9 @@
       <tr><td><label for="tribe">種族</label></td><td><input type="text" name="tribe" id="tribe" value="<%= data.tribe %>" required></td></tr>
       <tr><td><label for="rank">ランク</label></td><td><input type="text" name="rank" id="rank" value="<%= data.rank %>" required></td></tr>
     </table>
-    <p><input type="submit" value="更新"></p>
+    <p class="actions"><input type="submit" value="更新"></p>
   </form>
   <a href="/yokai/<%= id %>">詳細に戻る</a>
+  </main>
 </body>
 </html>

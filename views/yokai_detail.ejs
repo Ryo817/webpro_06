@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8">
   <title><%= data.name %></title>
-  <style>
-    table { border-collapse: collapse; }
-    th, td { border: 1px solid #999; padding: 6px 12px; }
-    th { background-color: #eee; }
-  </style>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
+  <header>
+    <nav>
+      <a href="/antlers">鹿島アントラーズ</a>
+      <a href="/pokemon">ポケモン図鑑</a>
+      <a href="/yokai">妖怪大辞典</a>
+    </nav>
+  </header>
+  <main>
   <h2><%= data.name %> の詳細</h2>
   <table>
     <tr><th>項目</th><th>内容</th></tr>
@@ -19,10 +23,11 @@
     <tr><td>種族</td><td><%= data.tribe %></td></tr>
     <tr><td>ランク</td><td><%= data.rank %></td></tr>
   </table>
-  <p>
-    <a href="/yokai/edit/<%= id %>">編集</a>
-    <a href="/yokai/delete/<%= id %>">削除</a>
+  <p class="actions">
+    <a class="button" href="/yokai/edit/<%= id %>">編集</a>
+    <a class="button danger" href="/yokai/delete/<%= id %>">削除</a>
     <a href="/yokai">一覧に戻る</a>
   </p>
+  </main>
 </body>
 </html>

@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8">
   <title>鹿島アントラーズ 選手名鑑</title>
-  <style>
-    table { border-collapse: collapse; }
-    th, td { border: 1px solid #999; padding: 6px 12px; }
-    th { background-color: #eee; }
-  </style>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
+  <header>
+    <nav>
+      <a href="/antlers">鹿島アントラーズ</a>
+      <a href="/pokemon">ポケモン図鑑</a>
+      <a href="/yokai">妖怪大辞典</a>
+    </nav>
+  </header>
+  <main>
   <h2>鹿島アントラーズ 選手名鑑 一覧</h2>
   <table>
     <tr><th>ID</th><th>背番号</th><th>選手名</th><th>ポジション</th></tr>
@@ -24,6 +28,7 @@
     <% number += 1 %>
     <% } %>
   </table>
-  <p><a href="/antlers/create">選手を追加</a></p>
+  <p class="actions"><a class="button" href="/antlers/create">選手を追加</a></p>
+  </main>
 </body>
 </html>
