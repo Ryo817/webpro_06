@@ -61,7 +61,7 @@ td a {
 }
 
 /* 入力欄 */
-input[type="text"], input[type="number"], textarea {
+input[type="text"], input[type="number"] {
   width: 100%;
   box-sizing: border-box;
   padding: 6px 8px;
@@ -126,17 +126,13 @@ input[type="text"], input[type="number"], textarea {
   font-size: 0.8em;
 }
 
-/* 経歴（改行をそのまま表示する） */
+/* 経歴 */
 .career {
-  white-space: pre-line;
   line-height: 1.7;
   padding: 12px 16px;
   border: 1px solid #ccc;
   border-radius: 4px;
   background-color: #fafbfc;
-}
-textarea {
-  font-family: inherit;
 }
 
 /* 種族値のバー */

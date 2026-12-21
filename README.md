@@ -27,11 +27,7 @@ GitHub：https://github.com/Ryo817/webpro_06
 
 ## 授業で説明していない技術
 
-授業資料（第1回〜第11回）で扱った技術（Express，EJSの`<% %>`・`<%= %>`，`for`・`if`，`push`・`splice`，`redirect`・`render`，`form`と`input`（`type="number"`，`required`など），Markdownの表とMermaidのページ遷移図）と，授業で使用を勧められたCSS以外に，次の技術を使った．
-
-技術 | 概要 | 採用理由
--|-|-
-HTMLの`<textarea>` | 複数行の文字を入力できる入力欄 | 選手の経歴を改行を含めて入力できるようにするため
+授業資料（第1回〜第11回）で扱っていない技術は使っていない．ただし，見た目を整えるため，授業で使用を勧められたCSS（`public/style.css`）を使った．
 
 ## 起動方法
 
