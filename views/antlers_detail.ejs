@@ -6,14 +6,14 @@
   <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
-  <header>
-    <nav>
+  <div class="header">
+    <div class="nav">
       <a href="/antlers">鹿島アントラーズ</a>
       <a href="/pokemon">ポケモン図鑑</a>
       <a href="/yokai">妖怪大辞典</a>
-    </nav>
-  </header>
-  <main>
+    </div>
+  </div>
+  <div class="main">
   <h2><%= data.name %> の詳細</h2>
   <table>
     <tr><th>項目</th><th>内容</th></tr>
@@ -34,6 +34,6 @@
     <a class="button danger" href="/antlers/delete/<%= id %>">削除</a>
     <a href="/antlers">一覧に戻る</a>
   </p>
-  </main>
+  </div>
 </body>
 </html>

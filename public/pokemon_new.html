@@ -6,36 +6,36 @@
   <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
-  <header>
-    <nav>
+  <div class="header">
+    <div class="nav">
       <a href="/antlers">鹿島アントラーズ</a>
       <a href="/pokemon">ポケモン図鑑</a>
       <a href="/yokai">妖怪大辞典</a>
-    </nav>
-  </header>
-  <main>
+    </div>
+  </div>
+  <div class="main">
   <h2>ポケモンの追加</h2>
   <form action="/pokemon" method="POST">
     <table>
       <tr><th>項目</th><th>内容</th></tr>
-      <tr><td><label for="no">図鑑番号</label></td><td><input type="number" step="any" min="0" name="no" id="no" required></td></tr>
+      <tr><td><label for="no">図鑑番号</label></td><td><input type="number" name="no" id="no" required></td></tr>
       <tr><td><label for="name">名前</label></td><td><input type="text" name="name" id="name" required></td></tr>
       <tr><td><label for="type">タイプ</label></td><td><input type="text" name="type" id="type" required></td></tr>
-      <tr><td><label for="height">高さ（m）</label></td><td><input type="number" step="any" min="0" name="height" id="height" required></td></tr>
-      <tr><td><label for="weight">重さ（kg）</label></td><td><input type="number" step="any" min="0" name="weight" id="weight" required></td></tr>
+      <tr><td><label for="height">高さ（m）</label></td><td><input type="text" name="height" id="height" required></td></tr>
+      <tr><td><label for="weight">重さ（kg）</label></td><td><input type="text" name="weight" id="weight" required></td></tr>
       <tr><td><label for="ability">特性</label></td><td><input type="text" name="ability" id="ability" required></td></tr>
-      <tr><td><label for="hidden">夢特性</label></td><td><input type="text" name="hidden" id="hidden" placeholder="ない場合は空欄"></td></tr>
-      <tr><td><label for="hp">HP</label></td><td><input type="number" step="1" min="1" max="255" name="hp" id="hp" required></td></tr>
-      <tr><td><label for="attack">こうげき</label></td><td><input type="number" step="1" min="1" max="255" name="attack" id="attack" required></td></tr>
-      <tr><td><label for="defense">ぼうぎょ</label></td><td><input type="number" step="1" min="1" max="255" name="defense" id="defense" required></td></tr>
-      <tr><td><label for="spAttack">とくこう</label></td><td><input type="number" step="1" min="1" max="255" name="spAttack" id="spAttack" required></td></tr>
-      <tr><td><label for="spDefense">とくぼう</label></td><td><input type="number" step="1" min="1" max="255" name="spDefense" id="spDefense" required></td></tr>
-      <tr><td><label for="speed">すばやさ</label></td><td><input type="number" step="1" min="1" max="255" name="speed" id="speed" required></td></tr>
-      <tr><td><label for="image">画像</label></td><td><input type="text" name="image" id="image" placeholder="/public/images/pokemon/ファイル名 または URL"></td></tr>
+      <tr><td><label for="hidden">夢特性</label></td><td><input type="text" name="hidden" id="hidden"></td></tr>
+      <tr><td><label for="hp">HP</label></td><td><input type="number" name="hp" id="hp" required></td></tr>
+      <tr><td><label for="attack">こうげき</label></td><td><input type="number" name="attack" id="attack" required></td></tr>
+      <tr><td><label for="defense">ぼうぎょ</label></td><td><input type="number" name="defense" id="defense" required></td></tr>
+      <tr><td><label for="spAttack">とくこう</label></td><td><input type="number" name="spAttack" id="spAttack" required></td></tr>
+      <tr><td><label for="spDefense">とくぼう</label></td><td><input type="number" name="spDefense" id="spDefense" required></td></tr>
+      <tr><td><label for="speed">すばやさ</label></td><td><input type="number" name="speed" id="speed" required></td></tr>
+      <tr><td><label for="image">画像</label></td><td><input type="text" name="image" id="image"></td></tr>
     </table>
     <p class="actions"><input type="submit" value="追加"></p>
   </form>
   <a href="/pokemon">一覧に戻る</a>
-  </main>
+  </div>
 </body>
 </html>

@@ -6,19 +6,19 @@
   <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
-  <header>
-    <nav>
+  <div class="header">
+    <div class="nav">
       <a href="/antlers">鹿島アントラーズ</a>
       <a href="/pokemon">ポケモン図鑑</a>
       <a href="/yokai">妖怪大辞典</a>
-    </nav>
-  </header>
-  <main>
+    </div>
+  </div>
+  <div class="main">
   <h2><%= data.name %> の詳細</h2>
   <div class="photo"><% if( data.image ) { %><img src="<%= data.image %>" alt="<%= data.name %>"><% } else { %><span class="noimage">画像なし</span><% } %></div>
   <table>
     <tr><th>項目</th><th>内容</th></tr>
-    <tr><td>番号</td><td><%= String(data.no).padStart(3, "0") %></td></tr>
+    <tr><td>番号</td><td><%= data.no %></td></tr>
     <tr><td>名前</td><td><%= data.name %></td></tr>
     <tr><td>種族</td><td><%= data.tribe %></td></tr>
     <tr><td>ランク</td><td><%= data.rank %></td></tr>
@@ -30,6 +30,6 @@
     <a class="button danger" href="/yokai/delete/<%= id %>">削除</a>
     <a href="/yokai">一覧に戻る</a>
   </p>
-  </main>
+  </div>
 </body>
 </html>

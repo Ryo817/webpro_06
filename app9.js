@@ -17,7 +17,7 @@ function nextId( list ) {
 
 // 空欄なら空文字列，入力があれば数値にする（身長・体重を空欄でも登録できるようにするため）
 function toNumber( value ) {
-  if( value === undefined || value === "" ) return "";
+  if( value == "" ) return "";
   return Number( value );
 }
 
@@ -198,10 +198,10 @@ app.post("/pokemon/update/:number", (req, res) => {
 
 // ===== 妖怪ウォッチ 妖怪大辞典（/yokai） =====
 let yokai = [
-  { id:1, no:93, name:"ジバニャン", tribe:"プリチー", rank:"D", food:"魚介", skill:"まえのめり", image:"/public/images/yokai/093.png" },
-  { id:2, no:99, name:"コマさん", tribe:"プリチー", rank:"D", food:"牛乳", skill:"「あ」", image:"/public/images/yokai/099.png" },
-  { id:3, no:101, name:"コマじろう", tribe:"プリチー", rank:"D", food:"牛乳", skill:"「うん」", image:"/public/images/yokai/101.png" },
-  { id:4, no:214, name:"ブシニャン", tribe:"イサマシ", rank:"S", food:"魚介", skill:"超クリティカル", image:"/public/images/yokai/214.png" },
+  { id:1, no:"093", name:"ジバニャン", tribe:"プリチー", rank:"D", food:"魚介", skill:"まえのめり", image:"/public/images/yokai/093.png" },
+  { id:2, no:"099", name:"コマさん", tribe:"プリチー", rank:"D", food:"牛乳", skill:"「あ」", image:"/public/images/yokai/099.png" },
+  { id:3, no:"101", name:"コマじろう", tribe:"プリチー", rank:"D", food:"牛乳", skill:"「うん」", image:"/public/images/yokai/101.png" },
+  { id:4, no:"214", name:"ブシニャン", tribe:"イサマシ", rank:"S", food:"魚介", skill:"超クリティカル", image:"/public/images/yokai/214.png" },
 ];
 
 // 一覧
@@ -231,7 +231,7 @@ app.get("/yokai/delete/:number", (req, res) => {
 app.post("/yokai", (req, res) => {
   const newdata = {
     id: nextId( yokai ),
-    no: Number( req.body.no ),
+    no: req.body.no,
     name: req.body.name,
     tribe: req.body.tribe,
     rank: req.body.rank,
@@ -253,7 +253,7 @@ app.get("/yokai/edit/:number", (req, res) => {
 // 更新の処理
 app.post("/yokai/update/:number", (req, res) => {
   const number = req.params.number;
-  yokai[ number ].no = Number( req.body.no );
+  yokai[ number ].no = req.body.no;
   yokai[ number ].name = req.body.name;
   yokai[ number ].tribe = req.body.tribe;
   yokai[ number ].rank = req.body.rank;

@@ -6,14 +6,14 @@
   <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
-  <header>
-    <nav>
+  <div class="header">
+    <div class="nav">
       <a href="/antlers">鹿島アントラーズ</a>
       <a href="/pokemon">ポケモン図鑑</a>
       <a href="/yokai">妖怪大辞典</a>
-    </nav>
-  </header>
-  <main>
+    </div>
+  </div>
+  <div class="main">
   <h2><%= data.name %> の編集</h2>
   <form action="/antlers/update/<%= id %>" method="POST">
     <table>
@@ -22,13 +22,13 @@
       <tr><td><label for="number">背番号</label></td><td><input type="number" name="number" id="number" value="<%= data.number %>" required></td></tr>
       <tr><td><label for="name">選手名</label></td><td><input type="text" name="name" id="name" value="<%= data.name %>" required></td></tr>
       <tr><td><label for="position">ポジション</label></td><td><input type="text" name="position" id="position" value="<%= data.position %>" required></td></tr>
-      <tr><td><label for="height">身長（cm）</label></td><td><input type="number" step="any" min="0" name="height" id="height" value="<%= data.height %>" placeholder="空欄可"></td></tr>
-      <tr><td><label for="weight">体重（kg）</label></td><td><input type="number" step="any" min="0" name="weight" id="weight" value="<%= data.weight %>" placeholder="空欄可"></td></tr>
-      <tr><td><label for="career">経歴</label></td><td><textarea name="career" id="career" rows="6" placeholder="例：2015年 〇〇高校卒業&#10;2016年 鹿島アントラーズ加入（空欄可）"><%= data.career %></textarea></td></tr>
+      <tr><td><label for="height">身長（cm）</label></td><td><input type="text" name="height" id="height" value="<%= data.height %>"></td></tr>
+      <tr><td><label for="weight">体重（kg）</label></td><td><input type="text" name="weight" id="weight" value="<%= data.weight %>"></td></tr>
+      <tr><td><label for="career">経歴</label></td><td><textarea name="career" id="career" rows="6"><%= data.career %></textarea></td></tr>
     </table>
     <p class="actions"><input type="submit" value="更新"></p>
   </form>
   <a href="/antlers/<%= id %>">詳細に戻る</a>
-  </main>
+  </div>
 </body>
 </html>

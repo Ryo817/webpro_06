@@ -27,14 +27,11 @@ GitHub：https://github.com/Ryo817/webpro_06
 
 ## 授業で説明していない技術
 
+授業資料（第1回〜第11回）で扱った技術（Express，EJSの`<% %>`・`<%= %>`，`for`・`if`，`push`・`splice`，`redirect`・`render`，`form`と`input`（`type="number"`，`required`など），Markdownの表とMermaidのページ遷移図）と，授業で使用を勧められたCSS以外に，次の技術を使った．
+
 技術 | 概要 | 採用理由
 -|-|-
-CSSの`:nth-child(even)` | 表の偶数行だけにスタイルを当てる指定 | 行ごとに背景色を変えて，表を読みやすくするため
-CSSの`box-shadow`，`border-radius` | 要素に影と角の丸みを付ける指定 | 本文を白いカードのように見せ，背景と区別しやすくするため
-CSSの`image-rendering: pixelated`と`object-fit: contain` | 画像を拡大してもぼやけさせない指定と，縦横比を保ったまま枠に収める指定 | ポケモンのドット絵をくっきり表示し，大きさの違う画像もそろえて表示するため
-CSSの`white-space: pre-line` | 文字列の中の改行をそのまま表示する指定 | 経歴を年ごとに改行して入力したとき，その改行どおりに表示するため
-JavaScriptの`padStart()` | 文字列が指定の長さになるまで先頭に文字を足すメソッド | 妖怪の番号を「093」のように3桁そろえて表示するため
-HTMLの`input type="number"`と`required` | 数値以外の入力と空欄での送信をブラウザが防ぐ機能 | 図鑑番号などに文字が入ったり，空のデータが登録されたりするのを防ぐため
+HTMLの`<textarea>` | 複数行の文字を入力できる入力欄 | 選手の経歴を改行を含めて入力できるようにするため
 
 ## 起動方法
 

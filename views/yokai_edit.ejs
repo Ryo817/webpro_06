@@ -6,30 +6,30 @@
   <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
-  <header>
-    <nav>
+  <div class="header">
+    <div class="nav">
       <a href="/antlers">鹿島アントラーズ</a>
       <a href="/pokemon">ポケモン図鑑</a>
       <a href="/yokai">妖怪大辞典</a>
-    </nav>
-  </header>
-  <main>
+    </div>
+  </div>
+  <div class="main">
   <h2><%= data.name %> の編集</h2>
   <form action="/yokai/update/<%= id %>" method="POST">
     <table>
       <tr><th>項目</th><th>内容</th></tr>
       <tr><td>ID</td><td><%= data.id %></td></tr>
-      <tr><td><label for="no">番号</label></td><td><input type="number" step="any" min="0" name="no" id="no" value="<%= data.no %>" required></td></tr>
+      <tr><td><label for="no">番号</label></td><td><input type="text" name="no" id="no" value="<%= data.no %>" required></td></tr>
       <tr><td><label for="name">名前</label></td><td><input type="text" name="name" id="name" value="<%= data.name %>" required></td></tr>
       <tr><td><label for="tribe">種族</label></td><td><input type="text" name="tribe" id="tribe" value="<%= data.tribe %>" required></td></tr>
       <tr><td><label for="rank">ランク</label></td><td><input type="text" name="rank" id="rank" value="<%= data.rank %>" required></td></tr>
-      <tr><td><label for="food">好物</label></td><td><input type="text" name="food" id="food" value="<%= data.food %>" placeholder="空欄可"></td></tr>
-      <tr><td><label for="skill">スキル</label></td><td><input type="text" name="skill" id="skill" value="<%= data.skill %>" placeholder="空欄可"></td></tr>
-      <tr><td><label for="image">画像</label></td><td><input type="text" name="image" id="image" value="<%= data.image %>" placeholder="/public/images/yokai/ファイル名 または URL"></td></tr>
+      <tr><td><label for="food">好物</label></td><td><input type="text" name="food" id="food" value="<%= data.food %>"></td></tr>
+      <tr><td><label for="skill">スキル</label></td><td><input type="text" name="skill" id="skill" value="<%= data.skill %>"></td></tr>
+      <tr><td><label for="image">画像</label></td><td><input type="text" name="image" id="image" value="<%= data.image %>"></td></tr>
     </table>
     <p class="actions"><input type="submit" value="更新"></p>
   </form>
   <a href="/yokai/<%= id %>">詳細に戻る</a>
-  </main>
+  </div>
 </body>
 </html>
