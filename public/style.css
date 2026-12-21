@@ -138,3 +138,17 @@ input[type="text"], input[type="number"], textarea {
 textarea {
   font-family: inherit;
 }
+
+/* 種族値のバー */
+.stats td.stat-num {
+  width: 60px;
+  text-align: right;
+}
+.stats td:first-child {
+  width: 120px;
+}
+.stat-bar {
+  height: 12px;
+  border-radius: 6px;
+  background-color: #1f5fa8;
+}

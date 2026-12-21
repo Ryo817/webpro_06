@@ -36,9 +36,15 @@ ID | `id` | 数値 | 1 | 自動で付ける（今あるIDの最大値+1）
 重さ | `weight` | 数値 | 6.0 | 入力欄 `weight`（単位kg，小数可）
 特性 | `ability` | 文字列 | せいでんき | 入力欄 `ability`
 夢特性 | `hidden` | 文字列 | ひらいしん | 入力欄 `hidden`（空欄可．空欄のときは「なし」と表示）
+HP（種族値） | `hp` | 数値 | 35 | 入力欄 `hp`（1〜255の整数）
+こうげき（種族値） | `attack` | 数値 | 55 | 入力欄 `attack`（1〜255の整数）
+ぼうぎょ（種族値） | `defense` | 数値 | 40 | 入力欄 `defense`（1〜255の整数）
+とくこう（種族値） | `spAttack` | 数値 | 50 | 入力欄 `spAttack`（1〜255の整数）
+とくぼう（種族値） | `spDefense` | 数値 | 50 | 入力欄 `spDefense`（1〜255の整数）
+すばやさ（種族値） | `speed` | 数値 | 90 | 入力欄 `speed`（1〜255の整数）
 画像 | `image` | 文字列 | /public/images/pokemon/25.png | 入力欄 `image`（空欄可）
 
-- 起動時には5匹（フシギダネ，ヒトカゲ，ゼニガメ，ピカチュウ，ミズゴロウ）のデータが入っている
+- 起動時には6匹（フシギダネ，ヒトカゲ，ゼニガメ，ピカチュウ，ミズゴロウ，ガブリアス）のデータが入っている
 - `image`には画像ファイルのパス（`public/images/pokemon/`に置いたもの）か，画像のURLを入れる．空文字列のときは「画像なし」と表示する
 - `id`は削除しても重複しないように，`nextId()`関数で「今あるIDの最大値+1」を求めて付ける
 
@@ -91,7 +97,7 @@ stateDiagram-v2
 `/public/pokemon_new.html`へリダイレクトする．フォームの送信先は`POST /pokemon`である．
 
 ### GET `/pokemon/:number`（詳細表示）
-`pokemon[number]`を取り出し，`pokemon_detail.ejs`に`data`（データ）と`id`（添字）として渡す．表の上に画像を大きく表示し，ID以外の項目を表で表示する（画像は表には入れない）．画像がないときは「画像なし」と表示する．「編集」「削除」「一覧に戻る」のリンクを置く．
+`pokemon[number]`を取り出し，`pokemon_detail.ejs`に`data`（データ）と`id`（添字）として渡す．表の上に画像を大きく表示し，表の下に種族値（6項目と合計）をバー付きで表示する．ID以外の項目を表で表示する（画像は表には入れない）．画像がないときは「画像なし」と表示する．「編集」「削除」「一覧に戻る」のリンクを置く．
 
 ### GET `/pokemon/delete/:number`（削除）
 `pokemon.splice(number, 1)`で配列から1件削除し，一覧へリダイレクトする．
@@ -108,10 +114,16 @@ stateDiagram-v2
 `weight` | 重さ | Number型に変換して保存
 `ability` | 特性 | 文字列のまま保存
 `hidden` | 夢特性 | 文字列のまま保存（空欄可）
+`hp` | HP（種族値） | Number型に変換して保存
+`attack` | こうげき（種族値） | Number型に変換して保存
+`defense` | ぼうぎょ（種族値） | Number型に変換して保存
+`spAttack` | とくこう（種族値） | Number型に変換して保存
+`spDefense` | とくぼう（種族値） | Number型に変換して保存
+`speed` | すばやさ（種族値） | Number型に変換して保存
 `image` | 画像 | 文字列のまま保存（空欄可）
 
 ### GET `/pokemon/edit/:number`（編集フォーム）
 `pokemon[number]`を`pokemon_edit.ejs`に渡し，入力欄に今の値を入れた状態でフォームを表示する．送信先は`POST /pokemon/update/添字`である．
 
 ### POST `/pokemon/update/:number`（更新の処理）
-`pokemon[number]`の各項目（`id`以外）を，フォームから送られた値で上書きする．`no`，`height`，`weight`は`Number()`で数値に変換する．その後，一覧へリダイレクトする．
+`pokemon[number]`の各項目（`id`以外）を，フォームから送られた値で上書きする．`no`，`height`，`weight`と種族値の6項目は`Number()`で数値に変換する．その後，一覧へリダイレクトする．

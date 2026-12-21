@@ -115,11 +115,12 @@ app.post("/antlers/update/:number", (req, res) => {
 
 // ===== ポケモン図鑑（/pokemon） =====
 let pokemon = [
-  { id:1, no:1, name:"フシギダネ", type:"くさ・どく", height:0.7, weight:6.9, ability:"しんりょく", hidden:"ようりょくそ", image:"/public/images/pokemon/1.png" },
-  { id:2, no:4, name:"ヒトカゲ", type:"ほのお", height:0.6, weight:8.5, ability:"もうか", hidden:"サンパワー", image:"/public/images/pokemon/4.png" },
-  { id:3, no:7, name:"ゼニガメ", type:"みず", height:0.5, weight:9.0, ability:"げきりゅう", hidden:"あめうけざら", image:"/public/images/pokemon/7.png" },
-  { id:4, no:25, name:"ピカチュウ", type:"でんき", height:0.4, weight:6.0, ability:"せいでんき", hidden:"ひらいしん", image:"/public/images/pokemon/25.png" },
-  { id:5, no:258, name:"ミズゴロウ", type:"みず", height:0.4, weight:7.6, ability:"げきりゅう", hidden:"しめりけ", image:"/public/images/pokemon/258.png" },
+  { id:1, no:1, name:"フシギダネ", type:"くさ・どく", height:0.7, weight:6.9, ability:"しんりょく", hidden:"ようりょくそ", hp:45, attack:49, defense:49, spAttack:65, spDefense:65, speed:45, image:"/public/images/pokemon/1.png" },
+  { id:2, no:4, name:"ヒトカゲ", type:"ほのお", height:0.6, weight:8.5, ability:"もうか", hidden:"サンパワー", hp:39, attack:52, defense:43, spAttack:60, spDefense:50, speed:65, image:"/public/images/pokemon/4.png" },
+  { id:3, no:7, name:"ゼニガメ", type:"みず", height:0.5, weight:9.0, ability:"げきりゅう", hidden:"あめうけざら", hp:44, attack:48, defense:65, spAttack:50, spDefense:64, speed:43, image:"/public/images/pokemon/7.png" },
+  { id:4, no:25, name:"ピカチュウ", type:"でんき", height:0.4, weight:6.0, ability:"せいでんき", hidden:"ひらいしん", hp:35, attack:55, defense:40, spAttack:50, spDefense:50, speed:90, image:"/public/images/pokemon/25.png" },
+  { id:5, no:258, name:"ミズゴロウ", type:"みず", height:0.4, weight:7.6, ability:"げきりゅう", hidden:"しめりけ", hp:50, attack:70, defense:50, spAttack:50, spDefense:50, speed:40, image:"/public/images/pokemon/258.png" },
+  { id:6, no:445, name:"ガブリアス", type:"ドラゴン・じめん", height:1.9, weight:95.0, ability:"すながくれ", hidden:"さめはだ", hp:108, attack:130, defense:95, spAttack:80, spDefense:85, speed:102, image:"/public/images/pokemon/445.png" },
 ];
 
 // 一覧
@@ -156,6 +157,12 @@ app.post("/pokemon", (req, res) => {
     weight: Number( req.body.weight ),
     ability: req.body.ability,
     hidden: req.body.hidden,
+    hp: Number( req.body.hp ),
+    attack: Number( req.body.attack ),
+    defense: Number( req.body.defense ),
+    spAttack: Number( req.body.spAttack ),
+    spDefense: Number( req.body.spDefense ),
+    speed: Number( req.body.speed ),
     image: req.body.image,
   };
   pokemon.push( newdata );
@@ -179,6 +186,12 @@ app.post("/pokemon/update/:number", (req, res) => {
   pokemon[ number ].weight = Number( req.body.weight );
   pokemon[ number ].ability = req.body.ability;
   pokemon[ number ].hidden = req.body.hidden;
+  pokemon[ number ].hp = Number( req.body.hp );
+  pokemon[ number ].attack = Number( req.body.attack );
+  pokemon[ number ].defense = Number( req.body.defense );
+  pokemon[ number ].spAttack = Number( req.body.spAttack );
+  pokemon[ number ].spDefense = Number( req.body.spDefense );
+  pokemon[ number ].speed = Number( req.body.speed );
   pokemon[ number ].image = req.body.image;
   res.redirect('/pokemon');
 });
