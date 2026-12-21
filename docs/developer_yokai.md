@@ -91,7 +91,11 @@ stateDiagram-v2
 `/public/yokai_new.html`へリダイレクトする．フォームの送信先は`POST /yokai`である．
 
 ### GET `/yokai/:number`（詳細表示）
-`yokai[number]`を取り出し，`yokai_detail.ejs`に`data`（データ）と`id`（添字）として渡す．表の上に画像を大きく表示し，ID以外の項目を表で表示する（画像は表には入れない）．画像がないときは「画像なし」と表示する．「編集」「削除」「一覧に戻る」のリンクを置く．
+`yokai[number]`を取り出し，`yokai_detail.ejs`に`data`（データ）と`id`（添字）として渡す．画面には上から次の順に表示する．
+
+1. 画像（ないときは「画像なし」）
+2. ID・画像以外の項目の表（番号は3桁表示．好物・スキルが空のときは「未登録」）
+3. 「編集」「削除」「一覧に戻る」のリンク
 
 ### GET `/yokai/delete/:number`（削除）
 `yokai.splice(number, 1)`で配列から1件削除し，一覧へリダイレクトする．

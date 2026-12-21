@@ -87,7 +87,11 @@ stateDiagram-v2
 `/public/antlers_new.html`へリダイレクトする．フォームの送信先は`POST /antlers`である．
 
 ### GET `/antlers/:number`（詳細表示）
-`antlers[number]`を取り出し，`antlers_detail.ejs`に`data`（データ）と`id`（添字）として渡す．ID・経歴以外の項目を表で表示し（身長・体重が空のときは「未登録」と表示），表の下に経歴を表示する（空のときは「未登録」と表示）．「編集」「削除」「一覧に戻る」のリンクを置く．
+`antlers[number]`を取り出し，`antlers_detail.ejs`に`data`（データ）と`id`（添字）として渡す．画面には上から次の順に表示する．
+
+1. ID・経歴以外の項目の表（身長・体重が空のときは「未登録」）
+2. 経歴（改行をそのまま表示．空のときは「未登録」）
+3. 「編集」「削除」「一覧に戻る」のリンク
 
 ### GET `/antlers/delete/:number`（削除）
 `antlers.splice(number, 1)`で配列から1件削除し，一覧へリダイレクトする．

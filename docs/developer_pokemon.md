@@ -97,7 +97,12 @@ stateDiagram-v2
 `/public/pokemon_new.html`へリダイレクトする．フォームの送信先は`POST /pokemon`である．
 
 ### GET `/pokemon/:number`（詳細表示）
-`pokemon[number]`を取り出し，`pokemon_detail.ejs`に`data`（データ）と`id`（添字）として渡す．表の上に画像を大きく表示し，表の下に種族値（6項目と合計）をバー付きで表示する．ID以外の項目を表で表示する（画像は表には入れない）．画像がないときは「画像なし」と表示する．「編集」「削除」「一覧に戻る」のリンクを置く．
+`pokemon[number]`を取り出し，`pokemon_detail.ejs`に`data`（データ）と`id`（添字）として渡す．画面には上から次の順に表示する．
+
+1. 画像（ないときは「画像なし」）
+2. ID・画像・種族値以外の項目の表（夢特性が空のときは「なし」）
+3. 種族値の表（6項目と合計．値の大きさをバーで表示）
+4. 「編集」「削除」「一覧に戻る」のリンク
 
 ### GET `/pokemon/delete/:number`（削除）
 `pokemon.splice(number, 1)`で配列から1件削除し，一覧へリダイレクトする．
