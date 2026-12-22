@@ -39,6 +39,9 @@ h2 {
   border-left: 6px solid #1f3a5f;
   padding-left: 10px;
 }
+table + h2 {
+  margin-top: 28px;
+}
 
 /* 表 */
 table {

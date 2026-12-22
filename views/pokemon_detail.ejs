@@ -26,7 +26,7 @@
     <tr><td>特性</td><td><%= data.ability %></td></tr>
     <tr><td>夢特性</td><td><% if( data.hidden ) { %><%= data.hidden %><% } else { %>なし<% } %></td></tr>
   </table>
-  <h3>種族値</h3>
+  <h2>種族値</h2>
   <table class="stats">
     <tr><th>能力</th><th>値</th><th></th></tr>
     <tr><td>HP</td><td class="stat-num"><%= data.hp %></td><td><div class="stat-bar" style="width: <%= data.hp / 255 * 100 %>%"></div></td></tr>
