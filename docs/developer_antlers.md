@@ -28,7 +28,7 @@
 項目 | 変数名 | 型 | 例 | 値の決め方
 -|-|-|-|-
 ID | `id` | 数値 | 1 | 自動で付ける（今あるIDの最大値+1）
-背番号 | `number` | 数値 | 40 | 入力欄 `number`（type=number）
+背番号 | `number` | 数値 | 40 | 入力欄 `number`
 選手名 | `name` | 文字列 | 鈴木優磨 | 入力欄 `name`
 ポジション | `position` | 文字列 | FW | 入力欄 `position`（GK/DF/MF/FW）
 身長 | `height` | 数値 | 185 | 入力欄 `height`（単位cm，空欄可．空欄のときは空文字列）

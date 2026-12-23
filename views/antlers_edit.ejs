@@ -22,9 +22,9 @@
       <tr><td><label for="number">背番号</label></td><td><input type="number" name="number" id="number" value="<%= data.number %>" required></td></tr>
       <tr><td><label for="name">選手名</label></td><td><input type="text" name="name" id="name" value="<%= data.name %>" required></td></tr>
       <tr><td><label for="position">ポジション</label></td><td><input type="text" name="position" id="position" value="<%= data.position %>" required></td></tr>
-      <tr><td><label for="height">身長（cm）</label></td><td><input type="text" name="height" id="height" value="<%= data.height %>"></td></tr>
-      <tr><td><label for="weight">体重（kg）</label></td><td><input type="text" name="weight" id="weight" value="<%= data.weight %>"></td></tr>
-      <tr><td><label for="career">経歴</label></td><td><input type="text" name="career" id="career" value="<%= data.career %>"></td></tr>
+      <tr><td><label for="height">身長（cm，空欄可）</label></td><td><input type="text" name="height" id="height" value="<%= data.height %>"></td></tr>
+      <tr><td><label for="weight">体重（kg，空欄可）</label></td><td><input type="text" name="weight" id="weight" value="<%= data.weight %>"></td></tr>
+      <tr><td><label for="career">経歴（「 / 」で区切る，空欄可）</label></td><td><input type="text" name="career" id="career" value="<%= data.career %>"></td></tr>
     </table>
     <p class="actions"><input type="submit" value="更新"></p>
   </form>
