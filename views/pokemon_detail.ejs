@@ -29,13 +29,13 @@
   <h2>種族値</h2>
   <table class="stats">
     <tr><th>能力</th><th>値</th><th></th></tr>
-    <tr><td>HP</td><td class="stat-num"><%= data.hp %></td><td><div class="stat-bar" style="width: <%= data.hp / 255 * 100 %>%"></div></td></tr>
-    <tr><td>こうげき</td><td class="stat-num"><%= data.attack %></td><td><div class="stat-bar" style="width: <%= data.attack / 255 * 100 %>%"></div></td></tr>
-    <tr><td>ぼうぎょ</td><td class="stat-num"><%= data.defense %></td><td><div class="stat-bar" style="width: <%= data.defense / 255 * 100 %>%"></div></td></tr>
-    <tr><td>とくこう</td><td class="stat-num"><%= data.spAttack %></td><td><div class="stat-bar" style="width: <%= data.spAttack / 255 * 100 %>%"></div></td></tr>
-    <tr><td>とくぼう</td><td class="stat-num"><%= data.spDefense %></td><td><div class="stat-bar" style="width: <%= data.spDefense / 255 * 100 %>%"></div></td></tr>
-    <tr><td>すばやさ</td><td class="stat-num"><%= data.speed %></td><td><div class="stat-bar" style="width: <%= data.speed / 255 * 100 %>%"></div></td></tr>
-    <tr><td>合計</td><td class="stat-num"><%= data.hp + data.attack + data.defense + data.spAttack + data.spDefense + data.speed %></td><td></td></tr>
+    <tr><td class="stat-name">HP</td><td class="stat-num"><%= data.hp %></td><td><div class="stat-bar" style="width: <%= data.hp / 255 * 100 %>%"></div></td></tr>
+    <tr><td class="stat-name">こうげき</td><td class="stat-num"><%= data.attack %></td><td><div class="stat-bar" style="width: <%= data.attack / 255 * 100 %>%"></div></td></tr>
+    <tr><td class="stat-name">ぼうぎょ</td><td class="stat-num"><%= data.defense %></td><td><div class="stat-bar" style="width: <%= data.defense / 255 * 100 %>%"></div></td></tr>
+    <tr><td class="stat-name">とくこう</td><td class="stat-num"><%= data.spAttack %></td><td><div class="stat-bar" style="width: <%= data.spAttack / 255 * 100 %>%"></div></td></tr>
+    <tr><td class="stat-name">とくぼう</td><td class="stat-num"><%= data.spDefense %></td><td><div class="stat-bar" style="width: <%= data.spDefense / 255 * 100 %>%"></div></td></tr>
+    <tr><td class="stat-name">すばやさ</td><td class="stat-num"><%= data.speed %></td><td><div class="stat-bar" style="width: <%= data.speed / 255 * 100 %>%"></div></td></tr>
+    <tr><td class="stat-name">合計</td><td class="stat-num"><%= data.hp + data.attack + data.defense + data.spAttack + data.spDefense + data.speed %></td><td></td></tr>
   </table>
   <p class="actions">
     <a class="button" href="/pokemon/edit/<%= id %>">編集</a>

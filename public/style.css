@@ -1,7 +1,6 @@
 /* 3システム共通のスタイル */
 body {
   margin: 0;
-  font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
   color: #222;
   background-color: #f5f6f8;
 }
@@ -11,36 +10,24 @@ body {
   background-color: #1f3a5f;
 }
 .nav {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 12px 16px;
+  padding: 12px 24px;
 }
 .nav a {
   color: #fff;
-  text-decoration: none;
   margin-right: 20px;
   font-weight: bold;
-}
-.nav a:hover {
-  text-decoration: underline;
 }
 
 /* 本文 */
 .main {
-  max-width: 800px;
-  margin: 24px auto;
+  margin: 24px;
   padding: 24px;
+  border: 1px solid #ccc;
   background-color: #fff;
-  border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
 }
 h2 {
-  margin-top: 0;
   border-left: 6px solid #1f3a5f;
   padding-left: 10px;
-}
-table + h2 {
-  margin-top: 28px;
 }
 
 /* 表 */
@@ -51,73 +38,38 @@ table {
 th, td {
   border: 1px solid #ccc;
   padding: 8px 12px;
-  text-align: left;
 }
 th {
   background-color: #e8edf3;
-}
-tr:nth-child(even) td {
-  background-color: #fafbfc;
-}
-td a {
-  color: #1f5fa8;
-}
-
-/* 入力欄 */
-input[type="text"], input[type="number"] {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 6px 8px;
-  border: 1px solid #bbb;
-  border-radius: 4px;
-  font-size: 1em;
 }
 
 /* ボタン */
 .actions {
   margin-top: 16px;
 }
-.button, input[type="submit"] {
-  display: inline-block;
+.button {
   padding: 8px 16px;
   margin-right: 8px;
-  border: none;
-  border-radius: 4px;
   background-color: #1f5fa8;
   color: #fff;
-  text-decoration: none;
-  font-size: 1em;
-  cursor: pointer;
 }
-.button:hover, input[type="submit"]:hover {
-  background-color: #174a84;
-}
-.button.danger {
+.danger {
   background-color: #c0392b;
-}
-.button.danger:hover {
-  background-color: #96281b;
 }
 
 /* 画像 */
 .thumb {
   width: 64px;
-  text-align: center;
 }
 .thumb img {
   width: 56px;
-  height: 56px;
-  object-fit: contain;
 }
 .photo {
   margin-bottom: 16px;
 }
 .photo img {
   width: 192px;
-  height: 192px;
-  object-fit: contain;
   border: 1px solid #ccc;
-  border-radius: 8px;
   background-color: #fafbfc;
 }
 /* ドット絵がぼやけないようにする */
@@ -126,28 +78,23 @@ input[type="text"], input[type="number"] {
 }
 .noimage {
   color: #999;
-  font-size: 0.8em;
 }
 
 /* 経歴 */
 .career {
-  line-height: 1.7;
   padding: 12px 16px;
   border: 1px solid #ccc;
-  border-radius: 4px;
   background-color: #fafbfc;
 }
 
 /* 種族値のバー */
-.stats td.stat-num {
-  width: 60px;
-  text-align: right;
-}
-.stats td:first-child {
+.stat-name {
   width: 120px;
+}
+.stat-num {
+  width: 60px;
 }
 .stat-bar {
   height: 12px;
-  border-radius: 6px;
   background-color: #1f5fa8;
 }
